@@ -1,14 +1,17 @@
 # RaRouter
 
-`RaRouter` 是一个面相协议的轻量级路由组件，通过使用默认提供的类型，或自定义 Router，您可以快速搭建自己的路由组件，进而解耦自己的项目。
+> [中文](https://github.com/rakuyoMo/RaRouter/blob/master/README_CN.md)
 
-## 基本要求
+`RaRouter` is a lightweight protocol-oriented router. By using the type provided by default or customizing the
+ Router, you can quickly build your own routing component and decouple your own projects.
 
-- 运行 **iOS 10** 及以上版本的设备。
-- 使用 **Xcode 10** 及以上版本编译。
-- **Swift 5.0** 以及以上版本。
+## Prerequisites
 
-## 安装
+- Apps using `RaRouter` can target: **iOS 10 or later**.
+- **Xcode 10.0 or later** required.
+- **Swift 5.0 or later** required.
+
+## Installation
 
 ### CocoaPods
 
@@ -16,32 +19,31 @@
 pod 'RaRouter'
 ```
 
-## 使用
+## Feature
 
-> 下面的内容将告诉您如何使用该库，但基本不会说 "**为什么**"。更多内容见 [wiki](https://github.com/rakuyoMo/RaRouter/wiki)。完整的代码示例可以参考 demo
-> 中的内容
+> The following content will tell you how to use, but basically will not explain "**why**". See [wiki](https://github.com/rakuyoMo/RaRouter/wiki) for more content. The complete code example can refer to the content in the demo
 
-### 执行路由
+### Execute route
 
-`RaRouter` 默认提供以下三种路由操作：
+`RaRouter` provides the following three routing operations by default:
 
-- `do`： 执行某些操作：
+- `do`: execute certain operations:
 
 ```swift
 let router = "rakuyo://moduleA/do/something"
 
-try? Router<Global>.do(router, param: ("参数1", 2))
+try? Router<Global>.do(router, param: ("parameter", 1))
 ```
 
-- `getResult`：执行某些操作，并获得其返回值：
+- `getResult`: execute some operation and get its return value:
 
 ```swift
 let router = "rakuyo://moduleA/calculate/frame"
 
-let result = try? Router<Global>.getResult(router, param: "参数")
+let result = try? Router<Global>.getResult(router, param: "parameter")
 ```
 
-- `viewController`：执行某些操作，并获得其返回的 `UIViewController` 子类：
+- `viewController`: execute certain operations and get the returned`UIViewController` subclass:
 
 ```swift
 let router = "rakuyo://moduleA/create"
@@ -49,20 +51,23 @@ let router = "rakuyo://moduleA/create"
 let controller = try? Router<Global>.viewController(router)
 ```
 
-一些解释：
+Some explanations:
 
-1. 在执行路由的过程中，如果出现错误，`RaRouter` 内部将会抛出异常（`RouterError`）。所以在执行路由时，需要添加 `try`。
+1. During the execution of routing, if an error occurs, an exception will be thrown inside `RaRouter` (`RouterError`). So when performing routing, you need to add `try`.
 
-2. 对于 `param` 参数，其为 `Any?` 类型，默认为 `nil`。这意味着您可以传递任何您想要的参数，并且不受任何的限制。
+2. For the `param` parameter, it is of type` Any? `, And the default is `nil`. This means that you can pass
+ any parameters you want without any restrictions.
 
-    例如上面的 `do` 示例中，我传入了一个 `(String, Int)` 类型的元组，而 `getResult` 实例中，我只传入了一个 `String`。到了 `viewController
-`，因为从编码上来说 `"rakuyo://moduleA/create"` 不需要任何参数（假如我们编写了那些代码），所以我可以省略 `param`。
+    For example, in the `do` example above, I passed in a tuple of type`(String, Int)`, while in the
+     `getResult` instance, I only passed in a `String`. When we arrived at `viewController`, because coding
+      said `"rakuyo://moduleA/create"` did not require any parameters (*if we wrote those codes*), I can
+       omit `param`.
 
-3. 对于 `Global` 泛型，将在后面的小节中将详细介绍
+3. For the `Global` generic, it will be described in detail in a later section.
 
-### 封装
+### Encapsulation
 
-我们还可以再优化一下上面的代码，例如封装一下 `router`：
+We can also optimize the above code, for example, encapsulate `router`:
 
 ```swift
 public enum ModuleA: ModuleRouter {
@@ -80,9 +85,9 @@ public enum ModuleA: ModuleRouter {
 }
 ```
 
-上面的代码定义了一个模块 `ModuleA`，其中封装了它所包含的 "**功能**"。
+The above code defines a module `ModuleA`, which encapsulates the "**function**" it contains.
 
-接着还可以再封装一下 "操作"：
+Then you can also encapsulate the "**operation**":
 
 ```swift
 public extension Router where Module == ModuleA {
@@ -101,7 +106,7 @@ public extension Router where Module == ModuleA {
 }
 ```
 
-现在，当我们再执行 [执行路由](#执行路由) 一节的测试代码时，我们可以这么写：
+Now, when we execute the test code in the [Execute route](#execute-route) section, we can write:
 
 ```swift
 // for `viewController`
@@ -114,15 +119,15 @@ try? Router<ModuleA>.doSomething(start: Date(), end: Date())
 let frame = try? Router<ModuleA>.calculateFrame(with: 375)
 ```
 
-### 注册
+### Request
 
-最后，我们需要注册我们刚刚定义的路由。
+Finally, we need to register the route we just defined.
 
-对应默认提供的三种操作，每种操作都有不同的注册方法。其最大的不同就是闭包的返回值。
+For the three operations provided by default, each operation has a different registration method. The difference between them lies in the return value of the closure:
 
 - `viewController`
 
-其闭包的返回值规定为 `UIViewController` 或其子类：
+The return value of its closure is specified as `UIViewController` or its subclasses:
 
 ```swift
 Router<Global>.register(for: "your router") { (url, value) throws -> UIViewController in
@@ -132,7 +137,7 @@ Router<Global>.register(for: "your router") { (url, value) throws -> UIViewContr
 
 - `do`
 
-其闭包的返回值规定为 `Void`（注意该 `Void` 不可省略）：
+The return value of its closure is specified as `Void` (`Void` cannot be omitted):
 
 ```swift
 Router<Global>.register(for: "your router") { (url, value) throws -> Void in
@@ -142,7 +147,8 @@ Router<Global>.register(for: "your router") { (url, value) throws -> Void in
 
 - `getResult`
 
-其闭包的返回值规定为 `Any?`，您可以扩展为任意您需要的非 `UIViewController` 以及 `Void` 类型，例如 `CGRect`
+The return value of the closure is specified as `Any?`, You can expand it to any type you need that is not
+ `UIViewController` and `Void`, such as `CGRect`
 
 ```swift
 Router<Global>.register(for: "your router") { (url, value) throws -> CGRect in
@@ -150,7 +156,8 @@ Router<Global>.register(for: "your router") { (url, value) throws -> CGRect in
 }
 ```
 
-对于[封装](#封装)一节中的示例，我们应该如下编写 `ModuleA` 对应的注册代码：
+For the example in the [Encapsulation](#Encapsulation) section, we should write the registration code
+ corresponding to `ModuleA` as follows:
 
 ```swift
 // Following the `RouterRegister` protocol is the key
@@ -182,7 +189,7 @@ private class ModuleARegister: RouterRegister {
 }
 ```
 
-最后的最后，在 `AppDelegate.swift` 的 `application(_:, didFinishLaunchingWithOptions:)` 方法中执行注册代码：
+At the end, the registration code is executed in the `application (_ :, didFinishLaunchingWithOptions:)` method of `AppDelegate.swift`:
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -198,4 +205,4 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 --------
 
-更多内容请参考 [wiki](https://github.com/rakuyoMo/RaRouter/wiki)
+For more information, please see [wiki](https://github.com/rakuyoMo/RaRouter/wiki)
