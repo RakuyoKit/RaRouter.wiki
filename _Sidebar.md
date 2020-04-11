@@ -1,1 +1,1 @@
-[首页](#Home)
+[首页](https://github.com/rakuyoMo/RaRouter/wiki)
