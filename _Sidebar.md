@@ -1,7 +1,7 @@
 ### 中文
 
-#### [首页](https://github.com/rakuyoMo/RaRouter/wiki/首页)
+#### [快速入门](https://github.com/rakuyoMo/RaRouter/wiki/快速入门)
 
 ### English
 
-#### [Home](https://github.com/rakuyoMo/RaRouter/wiki)
+#### [Quick start](https://github.com/rakuyoMo/RaRouter/wiki)
