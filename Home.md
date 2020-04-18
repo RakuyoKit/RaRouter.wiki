@@ -1,5 +1,3 @@
-# RaRouter
-
 <p align="center">
 <img src="https://raw.githubusercontent.com/rakuyoMo/RaRouter/master/Images/logo.png" alt="RaRouter" title="RaRouter" width="1000"/>
 </p>
