@@ -1,6 +1,6 @@
 ### 中文
 
-#### [快速入门](https://github.com/rakuyoMo/RaRouter/wiki/快速入门)
+#### [快速开始](https://github.com/rakuyoMo/RaRouter/wiki/快速开始)
 
 -------
 
