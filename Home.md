@@ -1,24 +1,3 @@
-# RaRouter
-
-`RaRouter` is a lightweight protocol-oriented router. By using the type provided by default or customizing the
- Router, you can quickly build your own routing component and decouple your own projects.
-
-## Prerequisites
-
-- **iOS 9 or later**.
-- **Xcode 10.0 or later** required.
-- **Swift 5.0 or later** required.
-
-## Installation
-
-### CocoaPods
-
-```ruby
-pod 'RaRouter'
-```
-
-## Quick start
-
 > The following content will tell you how to use, but basically will not explain "**why**". See [wiki](https://github.com/rakuyoMo/RaRouter/wiki) for more content. The complete code example can refer to the content in the demo
 
 ### Execute route
