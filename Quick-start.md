@@ -30,13 +30,13 @@ case .failure(let error):
 }
 
 // Or use default values
-let string = Router<Global>.get(of: String.self, from: router, param: "参数").get(default: "defaultString")
+let string = Router<Global>.get(of: String.self, from: router, param: "parameter").get(default: "defaultString")
 
 // When an error occurs, "defaultString" will be printed
 print(string)
 ```
 
-- `viewController`: execute certain operations and get the returned`UIViewController` subclass:
+- `viewController`: execute certain operations and get the returned `UIViewController` subclass:
 
 ```swift
 let router = "rakuyo://moduleA/create"
@@ -56,21 +56,21 @@ case .failure(let error):
 
 Some explanations:
 
-1. The `Router` type is a default type provided by` RaRouter` that complies with the `RaRouter` protocol and is used to execute and register routes. Please refer to its statement: [Router] (https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/Router.swift#L12).
+1. The `Router` type is a default type provided by `RaRouter` that complies with the `RaRouter` protocol and is used to execute and register routes. Please refer to its statement: [Router](https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/Router.swift#L12).
 
 2. For the contents of the `RaRouter` protocol, please refer to the wiki or the demo provided with the warehouse.
 
-3. The `Router` type requires a generic type, which represents ** the module to which the route belongs **. The `Global` generic type stands for" * global module * ". Related concepts and content will be introduced in detail in [Advanced Tutorial] (https://github.com/rakuyoMo/RaRouter/wiki/Advanced Tutorial # global).
+3. The `Router` type requires a generic type, which represents **the module to which the route belongs**. The `Global` generic type stands for "*global module*". Related concepts and content will be introduced in detail in [Advanced Tutorial](https://github.com/rakuyoMo/RaRouter/wiki/Advanced-Tutorial#global).
 
-4. For the `param` parameter, it is of type` Any? `, And the default is` nil`. This means that you can pass any parameters you want without any restrictions.
+4. For the `param` parameter, it is of type `Any?`, And the default is `nil`. This means that you can pass any parameters you want without any restrictions.
 
-    For example, in the `do` example above, a tuple of type` (String, Int) `was passed as a parameter, while in the` get` example only a `String` was passed. In `viewController`, because` "rakuyo: // moduleA / create" `does not require any parameters (if the code is written), so you can omit the` param` parameter directly.
+    For example, in the `do` example above, a tuple of type `(String, Int)` was passed as a parameter, while in the `get` example only a `String` was passed. In `viewController`, because `"rakuyo://moduleA/create"` does not require any parameters (if the code is written), so you can omit the` param` parameter directly.
 
-5. The `viewController` operation is not like the` get` operation, and the `type` parameter is added to the method to convert the type.
+5. The `viewController` operation is not like the `get` operation, and the `type` parameter is added to the method to convert the type.
 
-    Because the definition of `Controller` is often in the core component, and` RoRouter` requires the routing component to be independent and not dependent on other components as much as possible. So under normal circumstances, when calling the `viewController` method, the user cannot get the real type of` ViewController`.
+    Because the definition of `Controller` is often in the core component, and `RoRouter` requires the routing component to be independent and not dependent on other components as much as possible. So under normal circumstances, when calling the `viewController` method, the user cannot get the real type of `ViewController`.
     
-    When performing the `get` operation, because we can define the model class in the routing component, we designed the` type` parameter and provided [related errors] when the conversion failed (https://github.com/rakuyoMo/RaRouter /blob/master/RaRouter/RaRouter/Core/RouterError.swift#L21).
+    When performing the `get` operation, because we can define the model class in the routing component, we designed the `type` parameter and provided [related errors](https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/RouterError.swift#L21) when the conversion failed.
 
 -------------------------
 
