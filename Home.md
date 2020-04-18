@@ -219,7 +219,3 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     // some other code ..
 }
 ```
-
---------
-
-For more information, please see [wiki](https://github.com/rakuyoMo/RaRouter/wiki)
