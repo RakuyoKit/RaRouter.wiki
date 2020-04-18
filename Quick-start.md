@@ -69,7 +69,7 @@ Some explanations:
 5. The `viewController` operation is not like the `get` operation, and the `type` parameter is added to the method to convert the type.
 
     Because the definition of `Controller` is often in the core component, and `RoRouter` requires the routing component to be independent and not dependent on other components as much as possible. So under normal circumstances, when calling the `viewController` method, the user cannot get the real type of `ViewController`.
-    
+
     When performing the `get` operation, because we can define the model class in the routing component, we designed the `type` parameter and provided [related errors](https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/RouterError.swift#L21) when the conversion failed.
 
 -------------------------
