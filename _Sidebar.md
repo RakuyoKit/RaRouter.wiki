@@ -6,4 +6,4 @@
 
 ### English
 
-#### [Quick start](https://github.com/rakuyoMo/RaRouter/wiki)
+#### [Quick start](https://github.com/rakuyoMo/RaRouter/wiki/Quick-start)
