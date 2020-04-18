@@ -1,6 +1,6 @@
 > The following content will tell you how to use the library, but it basically does not involve "**Why do you do this**" and "**What does this type mean**"
 >
-> See [wiki](https://github.com/rakuyoMo/RaRouter/wiki) for more details. For complete code examples, please refer to the demo provided with the warehouse (under the `Examples` directory).
+> See other wikis for more details. For complete code examples, please refer to the demo provided with the warehouse (under the `Examples` directory).
 
 ### Execute route
 
