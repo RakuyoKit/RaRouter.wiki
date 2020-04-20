@@ -1,3 +1,5 @@
+# RaRouter
+
 <p align="center">
 <img src="https://raw.githubusercontent.com/rakuyoMo/RaRouter/master/Images/logo.png" alt="RaRouter" title="RaRouter" width="1000"/>
 </p>
@@ -27,6 +29,17 @@
 ```ruby
 pod 'RaRouter'
 ```
+
+## Features
+
+- [x] Support to execute the corresponding content according to **router string**, or get some return
+ value.
+- [x] **Protocol-oriented**, providing a very high degree of freedom for you to customize router
+ operations.
+- [x] When adding/removing router components, **no need to** add/remove any registration related codes.
+- [x] Through encapsulation, **collectively define and hide** router strings to reduce the risk of hard
+ coding.
+- [x] You can keep the **type strict** when performing router through encapsulation.
 
 ## Usage
 
