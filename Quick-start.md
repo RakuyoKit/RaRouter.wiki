@@ -2,7 +2,13 @@
 >
 > See other wikis for more details. For complete code examples, please refer to the demo provided with the warehouse (under the `Examples` directory).
 
-### Execute route
+## Protocol-oriented
+
+`RaRouter` is developed based on protocol-oriented principles. Before the official start, I hope this picture will give you a preliminary understanding of the organizational relationship between `RaRouter` protocols:
+
+![protocol diagram](https://raw.githubusercontent.com/rakuyoMo/RaRouter/master/Images/protocol_diagram.png)
+
+## Execute route
 
 `RaRouter` provides the following three routing operations by default:
 
@@ -52,9 +58,7 @@ case .failure(let error):
 }
 ```
 
-<br>
-
-Some explanations:
+### Some explanations:
 
 1. The `Router` type is a default type provided by `RaRouter` that complies with the `RaRouter` protocol and is used to execute and register routes. Please refer to its statement: [Router](https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/Router.swift#L12).
 
@@ -72,9 +76,7 @@ Some explanations:
 
     When performing the `get` operation, because we can define the model class in the routing component, we designed the `type` parameter and provided [related errors](https://github.com/rakuyoMo/RaRouter/blob/master/RaRouter/RaRouter/Core/RouterError.swift#L21) when the conversion failed.
 
--------------------------
-
-### Encapsulation
+## Encapsulation
 
 We can also optimize the above code, for example, encapsulate `router`:
 
@@ -128,7 +130,7 @@ if case let .success(frame) = Router<ModuleA>.calculateFrame(with: 375) { }
 if case let .success(controller) = Router<ModuleA>.create() { }
 ```
 
-### Request
+## Register
 
 Finally, we need to register the route we just defined.
 
