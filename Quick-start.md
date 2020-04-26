@@ -149,13 +149,11 @@ Router<Global>.register(for: "your router") { (url, value) -> DoResult in
 
 - `get`
 
-The return value of its closure is specified as `GetResult<T>` (`Result<T, RouterError>`):
-
-You can expand it to any type you need that is not `UIViewController` and `Void`, such as `CGRect`:
+The return value of its closure is specified as `GetResult<AnyResult>` (`Result<Any?, RouterError>`):
 
 ```swift
-Router<Global>.register(for: "your router") { (url, value) -> GetResult<CGRect> in
-    return .success(.zero)  // Anything you need
+Router<Global>.register(for: "your router") { (url, value) -> GetResult<AnyResult> in
+    return .success(.zero)
 }
 ```
 
@@ -190,7 +188,7 @@ private class ModuleARegister: RouterRegister {
             return .success(())
         }
         
-        router.register(for: .calculateFrame) { (url, value) -> GetResult<CGRect> in
+        router.register(for: .calculateFrame) { (url, value) -> GetResult<AnyResult> in
             
             guard let screenWidth = value as? CGFloat else {
                 return .failure(.parameterError(url: url, parameter: value))
